@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-2-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco2",
+  "ontologySha256": "f21ec715a1b6134b5eea385f4917ffcf2b37c274f209f3babcf0bea88da53cee",
+  "ontologyMetadataSha256": "3cdd76b80cb50fd1d4b8588ee4d572b243979156daa82270a2ab30e04772e12c",
+  "sdkTreeSha256": "a1a3aad1d829b9bb3aa8c5efab1b4a98573a64e29a925eab0ed45cee334b1a01",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "1ba00d9bb293c3eed3f0494e9076f1d5e989c809d5334024f199e86494dc2a09"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "0f8a127466c0af8044c4ce09afb432fb6f12c9a02aaa1602b5827c207378b8b9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "6102ddd293f25db0c313a7d632027362873bbf3befb0cdcf507e33cdec97136e"
+    },
+    {
+      "path": "sdk/ontology/actions/captureEvidenceTrail.ts",
+      "sha256": "cc0fdb87cded5b4c9b745690fa8259e4494bc69f537f007d214024c67dbb7866"
+    },
+    {
+      "path": "sdk/ontology/actions/conductSkillsAssessment.ts",
+      "sha256": "92d5baf1c4a1217def0fda12f5b81320541ba3af71d3452da1c7df6af33134d3"
+    },
+    {
+      "path": "sdk/ontology/actions/dispatchOnboardingKit.ts",
+      "sha256": "6fbf2780de5d86ef369bbbcf3fdec86f731a9506269de7259b68a7ac2689fe6c"
+    },
+    {
+      "path": "sdk/ontology/actions/registerIscoOccupation.ts",
+      "sha256": "5c9a94a63adbbaaa55a6d63ce3deb2d9f7aff9214f33bd117b82cb30edd0b778"
+    },
+    {
+      "path": "sdk/ontology/actions/syncGovernanceProfile.ts",
+      "sha256": "eab635e286ba8ccea7debf8c143ba2b831f756646479ba0e1d3a513fdf4b700d"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "e81e18935d8e21d5da07f5195ae4fb62f644f99634ccee803bf32053132f2bcf"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "b3c753d84072c5850961d7595bbb1264747631b8a84310d29c65516379599bde"
+    },
+    {
+      "path": "sdk/ontology/objects/EvidenceTrail.ts",
+      "sha256": "2e6d95f08f64d2e29af44f09c36121bf59daac1ab4c690bd01a8b433e11d96be"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernanceProfile.ts",
+      "sha256": "aa120b47766128926877fc0bc3423aaf5bda68135758c387519edd1f2f2c5364"
+    },
+    {
+      "path": "sdk/ontology/objects/Iscooccupation.ts",
+      "sha256": "4be80cf29cc89d90769b390c80709710d91fb37cd1ef45cd0d8e88733ce0be64"
+    },
+    {
+      "path": "sdk/ontology/objects/OnboardingKit.ts",
+      "sha256": "a611eb5eb9a31607831fc445ba59325c984ff72bd31af9b40fa771679a9c9063"
+    },
+    {
+      "path": "sdk/ontology/objects/PersonnelRecord.ts",
+      "sha256": "5fda2a95e3a92feb05733830c43cd656e12b7f4718607acf66ad93a106dc7d68"
+    },
+    {
+      "path": "sdk/ontology/objects/SkillsAssessment.ts",
+      "sha256": "402bb98290340c8c5de323fc80047acda244dfb5b2893f9ff58a270be404d65a"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
