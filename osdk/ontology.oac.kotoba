@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-2
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.isco2professionals.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-2")
+  (:iri-base "https://itonami.cloud/ns/isco2-professionals#")
+
+  (class :isco2-professionals/Iscooccupation
+    (:extends [:kotoba/Resource])
+    (:implements [:isco2-professionals/DomainGovernedArtifact])
+    (:primary-key :isco2-professionals/iscoId)
+    (:required [:isco2-professionals/iscoId :isco2-professionals/occupationTitle :isco2-professionals/occupationTitleJa :isco2-professionals/majorGroup :isco2-professionals/unitGroup :isco2-professionals/subMajorGroup :isco2-professionals/isActive :isco2-professionals/assessmentId])
+    (:invariant "majorGroup == 2 AND iscoId matches pattern ^2[0-9]{3}$ AND isActive is true")
+    (:meaning "Enforces that all ISCO occupation entries belong to major group 2 (Professionals) and carry valid ISCO-08 codes."))
+
+  (class :isco2-professionals/PersonnelRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:isco2-professionals/DomainGovernedArtifact])
+    (:primary-key :isco2-professionals/recordId)
+    (:required [:isco2-professionals/recordId :isco2-professionals/workerName :isco2-professionals/workerNameJa :isco2-professionals/hiredAt :isco2-professionals/yearsOfService :isco2-professionals/skillsAssessed :isco2-professionals/lastUpdated :isco2-professionals/iscoId])
+    (:invariant "IF any linked OnboardingKit.deliveredAt IS NOT NULL THEN PersonnelRecord.lastUpdated <= OnboardingKit.deliveredAt")
+    (:meaning "Guarantees that personnel records cannot be modified after delivery of their associated onboarding kit."))
+
+  (class :isco2-professionals/OnboardingKit
+    (:extends [:kotoba/Resource])
+    (:implements [:isco2-professionals/DomainGovernedArtifact])
+    (:primary-key :isco2-professionals/kitId)
+    (:required [:isco2-professionals/kitId :isco2-professionals/kitContents :isco2-professionals/deliveryStatus :isco2-professionals/dispatchedAt :isco2-professionals/deliveredAt :isco2-professionals/isTracked :isco2-professionals/recordId])
+    (:invariant "checksum IS NOT NULL AND checksum != '' AND sourceSystem IS NOT NULL")
+    (:meaning "Ensures that every evidence trail produced by a governance profile carries a verifiable checksum."))
+
+  (class :isco2-professionals/EvidenceTrail
+    (:extends [:kotoba/Resource])
+    (:implements [:isco2-professionals/DomainGovernedArtifact])
+    (:primary-key :isco2-professionals/evidenceId)
+    (:required [:isco2-professionals/evidenceId :isco2-professionals/evidenceType :isco2-professionals/sourceSystem :isco2-professionals/capturedAt :isco2-professionals/checksum :isco2-professionals/isVerified :isco2-professionals/profileId])
+    (:invariant "IF mobilityReadiness == true THEN competencyScore IS NOT NULL AND competencyScore >= 0.7")
+    (:meaning "Prevents marking a worker as mobility-ready without a completed competency score."))
+
+  (class :isco2-professionals/GovernanceProfile
+    (:extends [:kotoba/Resource])
+    (:implements [:isco2-professionals/DomainGovernedArtifact])
+    (:primary-key :isco2-professionals/profileId)
+    (:required [:isco2-professionals/profileId :isco2-professionals/profileName :isco2-professionals/soulDirective :isco2-professionals/cronSchedule :isco2-professionals/roboticsEnabled :isco2-professionals/lastSyncedAt])
+    (:invariant "lastSyncedAt IS NOT NULL AND (now() - lastSyncedAt) < 24h")
+    (:meaning "Requires that governance profiles are synchronized within the current operational window."))
+
+  (class :isco2-professionals/SkillsAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:isco2-professionals/DomainGovernedArtifact])
+    (:primary-key :isco2-professionals/assessmentId)
+    (:required [:isco2-professionals/assessmentId :isco2-professionals/assessmentDate :isco2-professionals/competencyScore :isco2-professionals/mobilityReadiness :isco2-professionals/targetOccupationId :isco2-professionals/notes :isco2-professionals/recordId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A skills mobility assessment record for a professional worker."))
+
+  (relation :isco2-professionals/occupationHasPersonnelRecords
+    (:from :isco2-professionals/Iscooccupation)
+    (:to :isco2-professionals/PersonnelRecord)
+    (:foreign-key :isco2-professionals/iscoId))
+
+  (relation :isco2-professionals/personnelRecordHasOnboardingKit
+    (:from :isco2-professionals/PersonnelRecord)
+    (:to :isco2-professionals/OnboardingKit)
+    (:foreign-key :isco2-professionals/recordId))
+
+  (relation :isco2-professionals/personnelRecordHasSkillsAssessment
+    (:from :isco2-professionals/PersonnelRecord)
+    (:to :isco2-professionals/SkillsAssessment)
+    (:foreign-key :isco2-professionals/recordId))
+
+  (relation :isco2-professionals/governanceProfileProducesEvidence
+    (:from :isco2-professionals/GovernanceProfile)
+    (:to :isco2-professionals/EvidenceTrail)
+    (:foreign-key :isco2-professionals/profileId))
+
+  (relation :isco2-professionals/skillsAssessmentTargetsOccupation
+    (:from :isco2-professionals/SkillsAssessment)
+    (:to :isco2-professionals/Iscooccupation)
+    (:foreign-key :isco2-professionals/assessmentId))
+
+  (action :isco2-professionals/register-isco-occupation
+    (:target :isco2-professionals/Iscooccupation)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new ISCO-08 occupation entry into the major group 2 taxonomy."))
+
+  (action :isco2-professionals/dispatch-onboarding-kit
+    (:target :isco2-professionals/OnboardingKit)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Dispatch an onboarding kit to a newly hired professional worker and set delivery status to in-transit."))
+
+  (action :isco2-professionals/capture-evidence-trail
+    (:target :isco2-professionals/EvidenceTrail)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a new auditable evidence artifact with checksum and source system metadata."))
+
+  (action :isco2-professionals/conduct-skills-assessment
+    (:target :isco2-professionals/SkillsAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new skills mobility assessment for a professional worker against a target ISCO occupation."))
+
+  (action :isco2-professionals/sync-governance-profile
+    (:target :isco2-professionals/GovernanceProfile)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Synchronize the Hermes bot governance profile with the latest SOUL directive and cron configuration."))
+
+)
