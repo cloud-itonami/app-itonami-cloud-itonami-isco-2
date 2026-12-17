@@ -8,13 +8,31 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace registerIscoOccupation {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    assessmentId: {
-      displayName: 'AssessmentId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    classificationCode: {
+      displayName: 'ClassificationCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     createdAt: {
@@ -41,47 +59,35 @@ export namespace registerIscoOccupation {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    iscoId: {
-      displayName: 'IscoId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    majorGroup: {
-      displayName: 'MajorGroup';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
       multiplicity: false;
       nullable: false;
       type: 'integer';
     };
-    occupationTitle: {
-      displayName: 'OccupationTitle';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    occupationTitleJa: {
-      displayName: 'OccupationTitleJa';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    subMajorGroup: {
-      displayName: 'SubMajorGroup';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
     };
-    unitGroup: {
-      displayName: 'UnitGroup';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -98,10 +104,16 @@ export namespace registerIscoOccupation {
   };
 
   /**
-   * Register a new ISCO-08 occupation entry into the major group 2 taxonomy.
+   * Deterministically register a ISCO-2 concept node from the official codebook.
    */
   export interface Params {
-    readonly assessmentId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
+
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -111,19 +123,15 @@ export namespace registerIscoOccupation {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly iscoId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly majorGroup: ActionParam.PrimitiveType<'integer'>;
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occupationTitle: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly occupationTitleJa: ActionParam.PrimitiveType<'string'>;
-
-    readonly subMajorGroup?: ActionParam.PrimitiveType<'integer'> | null;
-
-    readonly unitGroup?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -133,70 +141,71 @@ export namespace registerIscoOccupation {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new ISCO-08 occupation entry into the major group 2 taxonomy.
+     * Deterministically register a ISCO-2 concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: registerIscoOccupation.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<registerIscoOccupation.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Register a new ISCO-08 occupation entry into the major group 2 taxonomy.
+ * Deterministically register a ISCO-2 concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [assessmentId]
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isActive]
- * @param {ActionParam.PrimitiveType<"string">} iscoId
- * @param {ActionParam.PrimitiveType<"integer">} majorGroup
- * @param {ActionParam.PrimitiveType<"string">} occupationTitle
- * @param {ActionParam.PrimitiveType<"string">} occupationTitleJa
- * @param {ActionParam.PrimitiveType<"integer">} [subMajorGroup]
- * @param {ActionParam.PrimitiveType<"integer">} [unitGroup]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface registerIscoOccupation extends ActionDefinition<registerIscoOccupation.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'registerIscoOccupation';
-    description: 'Register a new ISCO-08 occupation entry into the major group 2 taxonomy.';
-    displayName: 'Register ISCO Occupation';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISCO-2 concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      Iscooccupation: {
+      Isco2ConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: registerIscoOccupation.ParamsDefinition;
-    rid: 'ri.action.register-isco-occupation';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'register-isco-occupation';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: registerIscoOccupation.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'registerIscoOccupation';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'register-isco-occupation';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const registerIscoOccupation: registerIscoOccupation = {
-  apiName: 'registerIscoOccupation',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'register-isco-occupation',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

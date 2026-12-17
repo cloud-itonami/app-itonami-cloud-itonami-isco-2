@@ -1,8 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PersonnelRecord } from './PersonnelRecord.js';
-import type { Iscooccupation } from './Iscooccupation.js';
+import type { Isco2SchemeEntry } from './Isco2SchemeEntry.js';
+import type { Isco2CrosswalkEdge } from './Isco2CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,46 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SkillsAssessment {
+export namespace Isco2ConceptNode {
   export type PropertyKeys =
-    | 'assessmentDate'
-    | 'assessmentId'
-    | 'competencyScore'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'mobilityReadiness'
-    | 'notes'
-    | 'recordId'
-    | 'targetOccupationId'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly personnelRecord: $SingleLinkAccessor<PersonnelRecord>;
-    readonly targetedAssessments: Iscooccupation.ObjectSet;
+    readonly crosswalkEdges: Isco2CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentDate'
+     *   display name: 'CanonicalLabel'
      */
-    readonly assessmentDate: $PropType['timestamp'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompetencyScore'
+     *   display name: 'ClassificationCode'
      */
-    readonly competencyScore: $PropType['double'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -83,27 +91,33 @@ export namespace SkillsAssessment {
     /**
      *   property status: active
      *
-     *   display name: 'MobilityReadiness'
+     *   display name: 'HierarchyDepth'
      */
-    readonly mobilityReadiness: $PropType['boolean'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Notes'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly notes: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly recordId: $PropType['string'] | undefined;
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetOccupationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly targetOccupationId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +133,35 @@ export namespace SkillsAssessment {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SkillsAssessment, SkillsAssessment.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2ConceptNode, Isco2ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SkillsAssessment.Props = keyof SkillsAssessment.Props,
-  > = $Osdk.Instance<SkillsAssessment, OPTIONS, K>;
+    K extends keyof Isco2ConceptNode.Props = keyof Isco2ConceptNode.Props,
+  > = $Osdk.Instance<Isco2ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SkillsAssessment.Props = keyof SkillsAssessment.Props,
+    K extends keyof Isco2ConceptNode.Props = keyof Isco2ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SkillsAssessment extends $ObjectTypeDefinition {
+export interface Isco2ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SkillsAssessment';
-  primaryKeyApiName: 'assessmentId';
+  apiName: 'Isco2ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SkillsAssessment.ObjectSet;
-    props: SkillsAssessment.Props;
-    linksType: SkillsAssessment.Links;
-    strictProps: SkillsAssessment.StrictProps;
-    requiredProps: 'assessmentId';
-    apiName: 'SkillsAssessment';
-    description: 'A skills mobility assessment record for a professional worker.';
-    displayName: 'Skills Assessment';
+    objectSet: Isco2ConceptNode.ObjectSet;
+    props: Isco2ConceptNode.Props;
+    linksType: Isco2ConceptNode.Links;
+    strictProps: Isco2ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco2ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-2 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,37 +169,43 @@ export interface SkillsAssessment extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      personnelRecord: $ObjectMetadata.Link<PersonnelRecord, false>;
-      targetedAssessments: $ObjectMetadata.Link<Iscooccupation, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco2CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'assessmentId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentDate'
+       *   display name: 'CanonicalLabel'
        */
-      assessmentDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompetencyScore'
+       *   display name: 'ClassificationCode'
        */
-      competencyScore: $PropertyDef<'double', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -213,27 +233,33 @@ export interface SkillsAssessment extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'MobilityReadiness'
+       *   display name: 'HierarchyDepth'
        */
-      mobilityReadiness: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Notes'
+       *   display name: 'OntologyVerificationState'
        */
-      notes: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'ParentConceptCode'
        */
-      recordId: $PropertyDef<'string', 'nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetOccupationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      targetOccupationId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +273,21 @@ export interface SkillsAssessment extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SkillsAssessment';
+    rid: 'ri.Isco2ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'assessmentId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SkillsAssessment = {
+export const Isco2ConceptNode = {
   type: 'object',
-  apiName: 'SkillsAssessment',
+  apiName: 'Isco2ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'assessmentId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SkillsAssessment',
+    rid: 'ri.Isco2ConceptNode',
   },
-} satisfies SkillsAssessment & { internalDoNotUseMetadata: { rid: string } } as SkillsAssessment;
+} satisfies Isco2ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco2ConceptNode;

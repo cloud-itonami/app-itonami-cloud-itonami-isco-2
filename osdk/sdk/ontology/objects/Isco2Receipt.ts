@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { EvidenceTrail } from './EvidenceTrail.js';
+import type { Isco2SchemeEntry } from './Isco2SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernanceProfile {
+export namespace Isco2Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'cronSchedule'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'lastSyncedAt'
-    | 'profileId'
-    | 'profileName'
-    | 'roboticsEnabled'
-    | 'soulDirective'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly evidenceTrails: EvidenceTrail.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco2SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CronSchedule'
+     *   display name: 'CreatedAt'
      */
-    readonly cronSchedule: $PropType['string'] | undefined;
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +70,39 @@ export namespace GovernanceProfile {
     /**
      *   property status: active
      *
-     *   display name: 'LastSyncedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastSyncedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProfileId'
+     *   display name: 'ReceiptId'
      */
-    readonly profileId: $PropType['string'];
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ProfileName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly profileName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoboticsEnabled'
+     *   display name: 'RootCid'
      */
-    readonly roboticsEnabled: $PropType['boolean'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SoulDirective'
+     *   display name: 'SchemeEntryId'
      */
-    readonly soulDirective: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace GovernanceProfile {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernanceProfile, GovernanceProfile.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2Receipt, Isco2Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceProfile.Props = keyof GovernanceProfile.Props,
-  > = $Osdk.Instance<GovernanceProfile, OPTIONS, K>;
+    K extends keyof Isco2Receipt.Props = keyof Isco2Receipt.Props,
+  > = $Osdk.Instance<Isco2Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernanceProfile.Props = keyof GovernanceProfile.Props,
+    K extends keyof Isco2Receipt.Props = keyof Isco2Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernanceProfile extends $ObjectTypeDefinition {
+export interface Isco2Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernanceProfile';
-  primaryKeyApiName: 'profileId';
+  apiName: 'Isco2Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernanceProfile.ObjectSet;
-    props: GovernanceProfile.Props;
-    linksType: GovernanceProfile.Links;
-    strictProps: GovernanceProfile.StrictProps;
-    requiredProps: 'profileId';
-    apiName: 'GovernanceProfile';
-    description: 'A Hermes bot governance profile governing ISCO-08 major group 2 operations.';
-    displayName: 'Governance Profile';
+    objectSet: Isco2Receipt.ObjectSet;
+    props: Isco2Receipt.Props;
+    linksType: Isco2Receipt.Links;
+    strictProps: Isco2Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco2Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-2.';
+    displayName: 'ISCO-2 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface GovernanceProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evidenceTrails: $ObjectMetadata.Link<EvidenceTrail, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco2SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'profileId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'CronSchedule'
-       */
-      cronSchedule: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +205,39 @@ export interface GovernanceProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastSyncedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastSyncedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileId'
+       *   display name: 'ReceiptId'
        */
-      profileId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProfileName'
+       *   display name: 'RepositoryAnchorId'
        */
-      profileName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoboticsEnabled'
+       *   display name: 'RootCid'
        */
-      roboticsEnabled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SoulDirective'
+       *   display name: 'SchemeEntryId'
        */
-      soulDirective: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface GovernanceProfile extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernanceProfile';
+    rid: 'ri.Isco2Receipt';
     status: 'ACTIVE';
-    titleProperty: 'profileId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernanceProfile = {
+export const Isco2Receipt = {
   type: 'object',
-  apiName: 'GovernanceProfile',
+  apiName: 'Isco2Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'profileId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernanceProfile',
+    rid: 'ri.Isco2Receipt',
   },
-} satisfies GovernanceProfile & { internalDoNotUseMetadata: { rid: string } } as GovernanceProfile;
+} satisfies Isco2Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco2Receipt;

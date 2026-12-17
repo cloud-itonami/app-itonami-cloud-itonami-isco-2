@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { PersonnelRecord } from './PersonnelRecord.js';
+import type { Isco2ConceptNode } from './Isco2ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,27 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace OnboardingKit {
+export namespace Isco2CrosswalkEdge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'deliveredAt'
-    | 'deliveryStatus'
-    | 'dispatchedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isTracked'
-    | 'kitContents'
-    | 'kitId'
-    | 'recordId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly personnelRecord: $SingleLinkAccessor<PersonnelRecord>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco2ConceptNode>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -45,21 +58,9 @@ export namespace OnboardingKit {
     /**
      *   property status: active
      *
-     *   display name: 'DeliveredAt'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly deliveredAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeliveryStatus'
-     */
-    readonly deliveryStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace OnboardingKit {
     /**
      *   property status: active
      *
-     *   display name: 'IsTracked'
+     *   display name: 'MappingRelation'
      */
-    readonly isTracked: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KitContents'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly kitContents: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'KitId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly kitId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly recordId: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace OnboardingKit {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<OnboardingKit, OnboardingKit.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco2CrosswalkEdge, Isco2CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OnboardingKit.Props = keyof OnboardingKit.Props,
-  > = $Osdk.Instance<OnboardingKit, OPTIONS, K>;
+    K extends keyof Isco2CrosswalkEdge.Props = keyof Isco2CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco2CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof OnboardingKit.Props = keyof OnboardingKit.Props,
+    K extends keyof Isco2CrosswalkEdge.Props = keyof Isco2CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface OnboardingKit extends $ObjectTypeDefinition {
+export interface Isco2CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'OnboardingKit';
-  primaryKeyApiName: 'kitId';
+  apiName: 'Isco2CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: OnboardingKit.ObjectSet;
-    props: OnboardingKit.Props;
-    linksType: OnboardingKit.Links;
-    strictProps: OnboardingKit.StrictProps;
-    requiredProps: 'kitId';
-    apiName: 'OnboardingKit';
-    description: 'A delivery kit or package for new professional worker onboarding.';
-    displayName: 'Onboarding Kit';
+    objectSet: Isco2CrosswalkEdge.ObjectSet;
+    props: Isco2CrosswalkEdge.Props;
+    linksType: Isco2CrosswalkEdge.Links;
+    strictProps: Isco2CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco2CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-2 concepts to external registries.';
+    displayName: 'ISCO-2 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,18 +160,30 @@ export interface OnboardingKit extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      personnelRecord: $ObjectMetadata.Link<PersonnelRecord, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco2ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'kitId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -174,21 +193,9 @@ export interface OnboardingKit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DeliveredAt'
+       *   display name: 'CrosswalkEdgeId'
        */
-      deliveredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeliveryStatus'
-       */
-      deliveryStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface OnboardingKit extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsTracked'
+       *   display name: 'MappingRelation'
        */
-      isTracked: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KitContents'
+       *   display name: 'OntologyVerificationState'
        */
-      kitContents: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'KitId'
+       *   display name: 'RepositoryAnchorId'
        */
-      kitId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordId'
+       *   display name: 'TargetConceptCode'
        */
-      recordId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface OnboardingKit extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.OnboardingKit';
+    rid: 'ri.Isco2CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'kitId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const OnboardingKit = {
+export const Isco2CrosswalkEdge = {
   type: 'object',
-  apiName: 'OnboardingKit',
+  apiName: 'Isco2CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'kitId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.OnboardingKit',
+    rid: 'ri.Isco2CrosswalkEdge',
   },
-} satisfies OnboardingKit & { internalDoNotUseMetadata: { rid: string } } as OnboardingKit;
+} satisfies Isco2CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco2CrosswalkEdge;
