@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-2" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-2-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2professionals" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco2" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco2" as const;
-export const ONTOLOGY_DISPLAY_NAME = "ISCO Major 2 — Professionals Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for ISCO-08 major group 2 (Professionals) covering occupational classification, personnel records, onboarding workflows, and evidence trails within the cloud-itonami fleet." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/isco2-professionals-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-2 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-2: cloud-itonami-isco-2" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco2ToRepositoryAnchor",
+    "fromObject": "Isco2SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco2ToCanonicalParent",
+    "fromObject": "Isco2SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-2-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "Iscooccupation": "iscoId",
-  "PersonnelRecord": "recordId",
-  "OnboardingKit": "kitId",
-  "EvidenceTrail": "evidenceId",
-  "GovernanceProfile": "profileId",
-  "SkillsAssessment": "assessmentId"
+  "Isco2SchemeEntry": "schemeEntryId",
+  "Isco2ConceptNode": "conceptNodeId",
+  "Isco2CrosswalkEdge": "crosswalkEdgeId",
+  "Isco2Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "register-isco-occupation": {
-    "objectType": "Iscooccupation",
-    "primaryKey": "iscoId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco2SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "dispatch-onboarding-kit": {
-    "objectType": "OnboardingKit",
-    "primaryKey": "kitId"
+  "register-concept-node": {
+    "objectType": "Isco2ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "capture-evidence-trail": {
-    "objectType": "EvidenceTrail",
-    "primaryKey": "evidenceId"
-  },
-  "conduct-skills-assessment": {
-    "objectType": "SkillsAssessment",
-    "primaryKey": "assessmentId"
-  },
-  "sync-governance-profile": {
-    "objectType": "GovernanceProfile",
-    "primaryKey": "profileId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco2CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

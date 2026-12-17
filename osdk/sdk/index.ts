@@ -1,22 +1,16 @@
-export {
-  captureEvidenceTrail,
-  conductSkillsAssessment,
-  dispatchOnboardingKit,
-  registerIscoOccupation,
-  syncGovernanceProfile,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  EvidenceTrail,
-  GovernanceProfile,
-  Iscooccupation,
-  OnboardingKit,
-  PersonnelRecord,
-  SkillsAssessment,
+  RepositoryAnchor,
+  Isco2ConceptNode,
+  Isco2CrosswalkEdge,
+  Isco2Receipt,
+  Isco2SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
